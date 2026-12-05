@@ -263,7 +263,7 @@
       <!-- SUBSCRIPTION -->
       <div class="sub-card">
         <div class="sub-card-head">🎟 Абонемент</div>
-        <div class="sub-row">Оплаченных уроков: <span>2</span></div>
+        <div class="sub-row">Оплаченных уроков: <span>1</span></div>
       </div>
 
       <!-- SCHEDULE -->
@@ -294,7 +294,8 @@
         <div class="card-head">📖 Уроки и материалы</div>
         <div class="lesson-tabs">
           <div class="lesson-tab" onclick="switchLessons('october', this)">Октябрь</div>
-          <div class="lesson-tab active" onclick="switchLessons('november', this)">Ноябрь</div>
+          <div class="lesson-tab" onclick="switchLessons('november', this)">Ноябрь</div>
+          <div class="lesson-tab active" onclick="switchLessons('december', this)">Декабрь</div>
         </div>
         <div class="lesson-month" id="lessons-october">
           <div class="lesson-item">
@@ -335,7 +336,7 @@
             </div>
           </div>
         </div>
-        <div class="lesson-month active" id="lessons-november">
+        <div class="lesson-month" id="lessons-november">
           <div class="lesson-item">
             <div class="lesson-item-head" onclick="toggleLesson(this)">
               <div class="lesson-title">What’s your job? Профессии и to be</div>
@@ -655,6 +656,54 @@
             </div>
           </div>
         </div>
+        <div class="lesson-month active" id="lessons-december">
+          <div class="lesson-item">
+            <div class="lesson-item-head" onclick="toggleLesson(this)">
+              <div class="lesson-title">The photo shoot: одежда, is / are, my / your / his / her</div>
+              <div class="lesson-date-badge">4 декабря</div>
+              <div class="chevron">&#9660;</div>
+            </div>
+            <div class="lesson-body">
+              <div class="lesson-section">
+                <div class="lesson-section-label">Что делали на уроке</div>
+                <ul class="topic-list">
+                  <li>Разминка: что ты носишь каждый день, любишь ли платья, sunglasses in winter</li>
+                  <li>Слова про одежду: dress, jeans, trousers, coat, hoodie, trainers, boots, scarf, suit…</li>
+                  <li>jeans, trousers, shoes, glasses — всегда множественное число → are</li>
+                  <li>my, your, his, her, our, their: Her dress is red. His jacket is brown.</li>
+                  <li>Аудирование «Photo shoot»: модели Lily, Tom, Mia и Zoe и ассистент Ben</li>
+                  <li>Shadowing и произношение: звук th в this и their</li>
+                  <li>Описывали людей на фото и угадывали, кто это</li>
+                  <li>Ролевая игра «фотограф и модель», известный человек и его стиль, любимая одежда, стиль мамы и подруги</li>
+                </ul>
+              </div>
+              <div class="hw-block">
+                <div class="hw-block-title">&#9999;&#65039; Домашнее задание</div>
+                <div class="hw-item">
+                  <div class="hw-status todo">!</div>
+                  <div>
+                    <div class="hw-task">Shadowing: фразы с урока — слушай и повторяй</div>
+                    <a class="hw-link" href="https://alinaparam.github.io/anastasiahmw/shadowing-clothes.mp4" target="_blank">&#127908; Открыть видео</a>
+                  </div>
+                </div>
+                <div class="hw-item">
+                  <div class="hw-status todo">!</div>
+                  <div>
+                    <div class="hw-task">Сделать задания: The photo shoot + пересказ голосом</div>
+                    <a class="hw-link" href="https://alinaparam.github.io/anastasiahmw/8.html" target="_blank">&#128214; Открыть задания</a>
+                  </div>
+                </div>
+                <div class="hw-item">
+                  <div class="hw-status todo">!</div>
+                  <div>
+                    <div class="hw-task">Повторить слова</div>
+                    <a class="hw-link" href="https://alinaparam.github.io/words/nastya/" target="_blank">&#128218; Открыть мои слова</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -678,7 +727,8 @@
         <div class="card-head">📊 Прогресс</div>
         <div class="month-tabs">
           <div class="month-tab" onclick="switchMonth('october', this)">Октябрь</div>
-          <div class="month-tab active" onclick="switchMonth('november', this)">Ноябрь</div>
+          <div class="month-tab" onclick="switchMonth('november', this)">Ноябрь</div>
+          <div class="month-tab active" onclick="switchMonth('december', this)">Декабрь</div>
         </div>
         <div class="month-stats" id="stats-october">
           <div class="stat-row">
@@ -686,10 +736,16 @@
             <div class="stat-box"><div class="sv">1/1</div><div class="sl">Домашек</div></div>
           </div>
         </div>
-        <div class="month-stats active" id="stats-november">
+        <div class="month-stats" id="stats-november">
           <div class="stat-row">
             <div class="stat-box"><div class="sv">7</div><div class="sl">Уроков</div></div>
             <div class="stat-box"><div class="sv">7/7</div><div class="sl">Домашек</div></div>
+          </div>
+        </div>
+        <div class="month-stats active" id="stats-december">
+          <div class="stat-row">
+            <div class="stat-box"><div class="sv">1</div><div class="sl">Уроков</div></div>
+            <div class="stat-box"><div class="sv">0/1</div><div class="sl">Домашек</div></div>
           </div>
         </div>
       </div>
@@ -768,7 +824,8 @@ function switchMonth(id, tab) {
   const hwStats = [...document.querySelectorAll(".month-stats .sv")].map(x => x.textContent.trim()).filter(x => /^\d+\/\d+$/.test(x));
   const hwDone = hwStats.length ? hwStats.reduce((n, x) => n + +x.split("/")[0], 0)
     : items.filter(it => it.querySelector(".hw-block .hw-status") && !it.querySelector(".hw-status.todo")).length;
-  const months = [...document.querySelectorAll(".lesson-month")].filter(m => m.querySelector(".lesson-item")).length;
+  /* октябрь — только пробный урок, его не считаем */
+  const months = [...document.querySelectorAll(".lesson-month")].filter(m => m.querySelector(".lesson-item")).length - 1;
   /* текущий (последний) месяц ещё идёт — за него Perfect month не даём */
   const perfect = [...document.querySelectorAll(".month-stats")].slice(0, -1).some(m => {
     const t = [...m.querySelectorAll(".sv")].map(x => x.textContent.trim()).find(x => /^\d+\/\d+$/.test(x));
